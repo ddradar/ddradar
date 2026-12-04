@@ -11,10 +11,12 @@ import { publicUser, sessionUser } from '~~/test/data/user'
 import { createRequestEvent } from '~~/test/unit/util'
 
 describe('DELETE /api/me/scores/[songId]/[playStyle]/[difficulty]', () => {
+  const playStyle = PlayStyle.SINGLE
+  const difficulty = Difficulty.BASIC
   const params = {
     songId: testSongData.id,
-    playStyle: `${PlayStyle.SINGLE}`,
-    difficulty: `${Difficulty.BASIC}`,
+    playStyle: `${playStyle}`,
+    difficulty: `${difficulty}`,
   }
   // Mocks for db.update().set().where().run()
   const run = vi.fn<() => Promise<{ meta: { changes: number } }>>()
@@ -70,8 +72,8 @@ describe('DELETE /api/me/scores/[songId]/[playStyle]/[difficulty]', () => {
       and(
         eq(scores.userId, publicUser.id),
         eq(scores.songId, params.songId),
-        eq(scores.playStyle, Number(params.playStyle)),
-        eq(scores.difficulty, Number(params.difficulty)),
+        eq(scores.playStyle, playStyle),
+        eq(scores.difficulty, difficulty),
         isNull(scores.deletedAt)
       )
     )
@@ -97,8 +99,8 @@ describe('DELETE /api/me/scores/[songId]/[playStyle]/[difficulty]', () => {
       and(
         eq(scores.userId, publicUser.id),
         eq(scores.songId, params.songId),
-        eq(scores.playStyle, Number(params.playStyle)),
-        eq(scores.difficulty, Number(params.difficulty)),
+        eq(scores.playStyle, playStyle),
+        eq(scores.difficulty, difficulty),
         isNull(scores.deletedAt)
       )
     )
